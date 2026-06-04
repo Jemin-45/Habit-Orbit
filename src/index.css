@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans antialiased;
+    background: #0d0d1a;
+    color: #f1f1f1;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-primary-600 rounded-full; }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-hover {
+    @apply glass transition-all duration-300;
+  }
+  .glass-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+  }
+  .glass-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+  .gradient-text-pink {
+    @apply bg-gradient-to-r from-violet-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500
+           text-white font-medium px-4 py-2 rounded-xl transition-all duration-200
+           shadow-lg active:scale-95;
+  }
+  .btn-primary:hover { box-shadow: 0 10px 25px rgba(139,92,246,0.25); }
+  .btn-secondary {
+    @apply glass text-white/80 hover:text-white font-medium px-4 py-2 rounded-xl
+           transition-all duration-200 active:scale-95;
+  }
+  .btn-secondary:hover { border-color: rgba(139,92,246,0.4); }
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500
+           text-white font-medium px-4 py-2 rounded-xl transition-all duration-200 active:scale-95;
+  }
+  .input-field {
+    @apply w-full border rounded-xl px-4 py-3 text-white
+           placeholder-white/30 focus:outline-none transition-all duration-200 text-sm;
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.10);
+  }
+  .input-field:focus {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(139,92,246,0.6);
+  }
+  .card {
+    @apply glass rounded-2xl p-5 transition-all duration-300;
+  }
+  .stat-card {
+    @apply glass rounded-2xl p-5 transition-all duration-300 cursor-default;
+  }
+  .stat-card:hover {
+    border-color: rgba(139,92,246,0.3);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.10);
+  }
+  .badge-high { @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-medium { @apply bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-low { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .badge-completed { @apply bg-violet-500/20 text-violet-400 border border-violet-500/30 text-xs px-2 py-0.5 rounded-full font-medium; }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-white/60 hover:text-white
+           hover:bg-white/5 transition-all duration-200 text-sm font-medium cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-gradient-to-r from-violet-600/30 to-indigo-600/20 text-white
+           border border-violet-500/30;
+  }
+  /* Light mode overrides */
+  .light body { background: #f0f0f8; color: #1a1a2e; }
+  .light .glass { background: rgba(255,255,255,0.7); border-color: rgba(0,0,0,0.08); }
+  .light .input-field { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.12); color: #1a1a2e; }
+  .light .input-field::placeholder { color: rgba(0,0,0,0.35); }
+  .light .sidebar-link { color: rgba(26,26,46,0.6); }
+  .light .sidebar-link:hover { color: #1a1a2e; background: rgba(0,0,0,0.04); }
+  .light .sidebar-link.active { color: #1a1a2e; }
+}
+
+@layer utilities {
+  .text-gradient { @apply gradient-text; }
+  .bg-page-dark { background: linear-gradient(135deg, #0d0d1a 0%, #0f0f2e 50%, #0d1a2e 100%); }
+  .bg-page-light { background: linear-gradient(135deg, #f0f0f8 0%, #e8e8ff 50%, #e8f0ff 100%); }
+}
