@@ -56,29 +56,34 @@ export default function Analytics() {
   const [exporting, setExporting] = useState(false);
   const reportRef = useRef(null);
 
-  useEffect(() => {
-    const fetchAll = async () => {
-      try {
-        const [ov, wk, mo, ac, hm] = await Promise.all([
-          api.get('/analytics/overview'),
-          api.get('/analytics/weekly'),
-          api.get('/analytics/monthly'),
-          api.get('/analytics/activities'),
-          api.get('/analytics/heatmap'),
-        ]);
-        setOverview(ov.data.data);
-        setWeekly(wk.data.data);
-        setMonthly(mo.data.data);
-        setActivityData(ac.data.data.map((a, i) => ({ ...a, value: a.totalDays, fill: COLORS[i % COLORS.length] })));
-        setHeatmap(hm.data.data);
-      } catch (err) {
-        toast.error('Failed to load analytics');
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchAll();
-  }, []);
+  const [error, setError] = useState(null);
+
+  const fetchAll = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [ov, wk, mo, ac, hm] = await Promise.all([
+        api.get('/analytics/overview'),
+        api.get('/analytics/weekly'),
+        api.get('/analytics/monthly'),
+        api.get('/analytics/activities'),
+        api.get('/analytics/heatmap'),
+      ]);
+      setOverview(ov.data.data);
+      setWeekly(wk.data.data);
+      setMonthly(mo.data.data);
+      setActivityData(ac.data.data.map((a, i) => ({ ...a, value: a.totalDays, fill: COLORS[i % COLORS.length] })));
+      setHeatmap(hm.data.data);
+    } catch (err) {
+      console.error('Analytics load error:', err);
+      setError(err.message || 'Failed to load analytics');
+      toast.error('Failed to load analytics — tap Retry');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { fetchAll(); }, []);
 
   const exportPDF = async () => {
     setExporting(true);
@@ -123,6 +128,20 @@ export default function Analytics() {
   };
 
   if (loading) return <div className="flex justify-center py-16"><LoadingSpinner size="lg" /></div>;
+
+  if (error) return (
+    <div className="flex flex-col items-center justify-center py-16 gap-4">
+      <div className="glass rounded-2xl p-8 text-center max-w-md">
+        <div className="text-4xl mb-3">📊</div>
+        <h3 className="text-white font-semibold text-lg mb-2">Analytics Unavailable</h3>
+        <p className="text-white/50 text-sm mb-5">The server may be waking up. This usually takes a few seconds on free hosting.</p>
+        <motion.button whileTap={{ scale: 0.95 }} onClick={fetchAll}
+          className="btn-primary flex items-center gap-2 text-sm mx-auto">
+          <Activity className="w-4 h-4" /> Retry
+        </motion.button>
+      </div>
+    </div>
+  );
 
   const heatmapRows = [];
   for (let i = 0; i < heatmap.length; i += 7) heatmapRows.push(heatmap.slice(i, i + 7));
